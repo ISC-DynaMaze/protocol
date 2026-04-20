@@ -1,0 +1,7 @@
+[project]
+name = "protocol"
+version = "0.1.0"
+description = "Exchange data structures and protocol implementation"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
