@@ -1,28 +1,30 @@
 from typing import Annotated, Optional, Union
 
-from pydantic import BaseModel, Field
+from pydantic import Field
+
+from models.base import RequestBase, ResponseBase
 
 
-class RobotRequestBase(BaseModel):
+class RobotRequestBase(RequestBase):
     type: str
 
 
-class RobotResponseBase(BaseModel):
+class RobotResponseBase(ResponseBase):
     type: str
 
 
 class PanTiltRequest(RobotRequestBase):
-    type = "pan-tilt-req"
+    type = "bot-pan-tilt-req"
     pan: Optional[float] = None
     tilt: Optional[float] = None
 
 
 class CameraPhotoRequest(RobotRequestBase):
-    type = "camera-photo-req"
+    type = "bot-cam-photo-req"
 
 
 class CameraPhotoResponse(RobotResponseBase):
-    type = "camera-photo-res"
+    type = "bot-cam-photo-res"
 
 
 RobotRequest = Annotated[
